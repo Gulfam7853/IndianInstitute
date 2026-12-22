@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #102a56;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #2563eb;
+  --color-secondary-foreground: #ffffff;
+  --color-accent: #f59e0b;
+  --color-accent-foreground: #102a56;
+  --color-surface: #ffffff;
+  --color-background: #f5f7fb;
+  --color-muted: #e8eef7;
+  --color-muted-foreground: #475569;
+  --color-border: #dbe3ef;
+  --color-navy-900: #0b1e3f;
+  --color-navy-800: #102a56;
+  --color-navy-700: #1a3c75;
+  --color-whatsapp: #16a34a;
+  --color-whatsapp-dark: #15803d;
+
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+
+  --shadow-card: 0 2px 12px -2px rgba(16, 42, 86, 0.06), 0 1px 3px rgba(16, 42, 86, 0.04);
+  --shadow-card-hover: 0 16px 32px -12px rgba(16, 42, 86, 0.14), 0 4px 10px -4px rgba(16, 42, 86, 0.06);
+  --shadow-elevated: 0 24px 48px -16px rgba(16, 42, 86, 0.18);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-background);
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+
+  button:not(:disabled),
+  a[href] {
+    cursor: pointer;
+  }
+}
+
+/* Clean custom utility classes */
+.container-site {
+  width: 100%;
+  max-width: 1240px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .container-site {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-site {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+}
+
+/* Academic subtle dot texture for dark navy feature sections */
+.navy-section-bg {
+  background-color: #102a56;
+  background-image:
+    radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 12% 88%, rgba(245, 158, 11, 0.12) 0%, transparent 38%);
+}
+
+/* Custom scrollbar polish */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Radix Dialog fade/zoom animation */
+@keyframes dialogOverlayShow {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes dialogContentShow {
+  from { opacity: 0; transform: translate(-50%, -48%) scale(0.96); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+@keyframes sheetSlideIn {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.dialog-overlay[data-state="open"] {
+  animation: dialogOverlayShow 180ms ease-out;
+}
+
+.dialog-content[data-state="open"] {
+  animation: dialogContentShow 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-content[data-state="open"] {
+  animation: sheetSlideIn 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
