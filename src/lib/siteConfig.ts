@@ -1,10 +1,10 @@
 export const SITE_CONFIG = {
   brandName: 'IndianInstitue',
   tagline: 'Learn Today, Lead Tomorrow.',
-  phoneDisplay: '+91 80053 50627',
-  phoneRaw: '8005350627',
-  whatsappNumber: '918005350627',
-  whatsappBaseUrl: 'https://wa.me/918005350627',
+  phoneDisplay: '+91 80053 58627',
+  phoneRaw: '8005358627',
+  whatsappNumber: '918005358627',
+  whatsappBaseUrl: 'https://wa.me/918005358627',
   defaultWhatsAppMessage:
     'Hello IndianInstitue, I want to know more about your courses and admission process.',
   instagramUrl: 'https://www.instagram.com/indianinstitute0786/',
